@@ -21,7 +21,8 @@ class PreferenceUtils {
     return _prefsInstance;
   }
 
-  static Future<bool> remove(String key) async => await _prefsInstance!.remove(key);
+  static Future<bool> remove(String key) async =>
+      await _prefsInstance!.remove(key);
 
   static Future<bool> clear() async => await _prefsInstance!.clear();
 
@@ -30,8 +31,15 @@ class PreferenceUtils {
   }
 
   static Future<bool> setString(String key, String value) async {
-   // var prefs = await _instance;
+    // var prefs = await _instance;
     return _prefsInstance!.setString(key, value);
   }
 
+  static bool? getBool(String key) {
+    return _prefsInstance!.getBool(key);
+  }
+
+  static Future<bool> setBool(String key, bool value) async {
+    return _prefsInstance!.setBool(key, value);
+  }
 }
